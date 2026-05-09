@@ -10,16 +10,15 @@ app.post('/v1/chat/completions', async (req, res) => {
   try {
     console.log('Request body size:', JSON.stringify(req.body).length);
     
-    const response = await fetch('https://integrate.api.nvidia.com/v1/chat/completions', {
+    const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${process.env.NIM_API_KEY}`,
+        'Authorization': `Bearer ${process.env.DEEPSEEK_API_KEY}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(req.body)
     });
 
-    // Stream NIM response directly to Janitor AI
     res.writeHead(response.status, {
       'Content-Type': response.headers.get('content-type') || 'application/json',
       'Cache-Control': 'no-cache',
